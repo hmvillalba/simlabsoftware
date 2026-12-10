@@ -17,7 +17,7 @@ window.SIM_DICTS.en = {
     'about.licenciaMIT': "MIT License",
     'about.retroOS30OptimizacionHardware': "RetroOS 3.0 — Optimization & Hardware",
     'about.simLabSoftware': "SimLab Software",
-    'about.simlabsoftwarenetlifyapp': "simlabsoftware.netlify.app",
+    'about.simlabsoftwarevercelapp': "simlabsoftware.vercel.app",
     'about.simuladoreducativodearquitecturadecomputadoras': "Educational simulator for computer architecture, virtual memory management, paging, thermal bottlenecks and system diagnostics.",
     'about.sitegustaelSimuladorqueda': "\"If you like the simulator, a mention or a donation for the author is up to you.\"",
     'about.sitioWeb': "Website:",

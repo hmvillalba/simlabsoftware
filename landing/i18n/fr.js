@@ -7,7 +7,7 @@ window.LANDING_DICTS.fr = {
     _meta: { name: 'Français', dir: 'ltr' },
 
     meta: {
-        title: 'SimLab Software — Simulateur de dépannage de systèmes d\'exploitation',
+        title: 'RetroOS 3.0 — Laboratoire virtuel de diagnostic et maintenance PC | SimLab Software',
         description: 'RetroOS 3.0 est un laboratoire virtuel éducatif gratuit pour pratiquer le diagnostic, la maintenance et l’optimisation des ordinateurs avec 12 scénarios, des outils simulés et des activités pédagogiques.',
         ogImageAlt: 'Bureau du simulateur avec les fenêtres du Gestionnaire des tâches et du Moniteur matériel ouvertes'
     },

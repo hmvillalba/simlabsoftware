@@ -50,7 +50,7 @@ const LANG_TAG = { es: 'es', ar: 'es-AR', en: 'en', pt: 'pt', fr: 'fr' };
 const OG_LOCALE = { es: 'es_ES', ar: 'es_AR', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR' };
 
 /** URL base del sitio. Se puede cambiar con SITE_URL al compilar. */
-const SITE = (process.env.SITE_URL || 'https://simlabsoftware.netlify.app').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://simlabsoftware.vercel.app').replace(/\/+$/, '');
 
 // --- Diccionarios ---------------------------------------------------------
 function loadDicts() {
@@ -157,7 +157,7 @@ function renderPage(template, dicts, lang, year) {
 // --- Sitemap y robots ----------------------------------------------------
 // La raíz del sitio es la portada (/ redirige a /es/) y el simulador tiene URL
 // propia: /index.html (y el alias /simulador declarado en netlify.toml).
-function renderSitemap(year) {
+function renderSitemap(lastmod) {
     const items = [
         ...LANGS.map(l => ({ loc: `${SITE}/${l}/`, priority: '1.0', alternates: true })),
         { loc: `${SITE}/index.html`, priority: '0.9', alternates: false }
@@ -166,7 +166,7 @@ function renderSitemap(year) {
         const alts = alternates
             ? LANGS.map(a => `        <xhtml:link rel="alternate" hreflang="${LANG_TAG[a]}" href="${SITE}/${a}/"/>`).join('\n') + '\n'
             : '';
-        return `    <url>\n        <loc>${loc}</loc>\n        <lastmod>${year}-01-01</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>${priority}</priority>\n${alts}    </url>`;
+        return `    <url>\n        <loc>${loc}</loc>\n        <lastmod>${lastmod}</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>${priority}</priority>\n${alts}    </url>`;
     }).join('\n');
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -190,7 +190,8 @@ Sitemap: ${SITE}/sitemap.xml
 function main() {
     const dicts = loadDicts();
     const template = fs.readFileSync(L('template.html'), 'utf8');
-    const year = new Date().getFullYear();
+    const today = new Date().toISOString().slice(0, 10);
+    const year = Number(today.slice(0, 4));
 
     // Todas las claves de la plantilla deben existir en los cinco idiomas.
     const tokens = [...new Set([...template.matchAll(/\{\{([\w.]+)\}\}/g)].map(m => m[1]))]
@@ -210,7 +211,7 @@ function main() {
         console.log(`  ${lang}: ${lang}/index.html (${(html.length / 1024).toFixed(1)} KB, ${tokens.length} claves)`);
     }
 
-    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap(year), 'utf8');
+    fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), renderSitemap(today), 'utf8');
     fs.writeFileSync(path.join(ROOT, 'robots.txt'), renderRobots(), 'utf8');
 
     console.log('Landing: 5 páginas + sitemap.xml + robots.txt en la raíz del repo');

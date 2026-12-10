@@ -5,8 +5,8 @@ Simulador interactivo y pedagógico de diagnóstico de sistemas operativos, arqu
 Desarrollado como una aplicación web autónoma (Single Page Application) basada en tecnologías web estándar, sin dependencias de servidor ni requerimientos de instalación compleja. Funciona tanto en servidores web como abriendo directamente el archivo en cualquier navegador en modo 100% offline.
 
 > 🌐 **Acceso en línea:** la raíz abre la portada multilingüe (`/` → `/es/`) y el simulador queda en `/index.html` o en el alias `/simulador`.
-> - Netlify: **[https://simlabsoftware.netlify.app](https://simlabsoftware.netlify.app/)**
-> - Vercel: **[https://simlabsoftware.vercel.app](https://simlabsoftware.vercel.app/)**
+> - Vercel (publicación principal): **[https://simlabsoftware.vercel.app](https://simlabsoftware.vercel.app/)**
+> - Netlify (publicación alternativa): **[https://simlabsoftware.netlify.app](https://simlabsoftware.netlify.app/)**
 
 ---
 
@@ -50,7 +50,7 @@ Desarrollado como una aplicación web autónoma (Single Page Application) basada
   10. *Conflicto de red y Gateway erróneo*
   11. *Servicio crítico caído en segundo plano*
   12. *Optimización integral y puesta a punto de estación de trabajo*
-- **Panel Docente Protegido:** Acceso mediante contraseña con hash seguro SHA-256 para configuración de actividades.
+- **Panel Docente:** acceso local mediante verificación SHA-256 para la configuración de actividades. Es un control básico dentro del navegador y no debe considerarse autenticación segura para proteger información sensible.
 - **Inyector de Fallas en Vivo:** El docente puede inducir saturación de memoria, sobrecalentamiento, malware o fallas de red durante la clase para poner a prueba a los alumnos.
 - **Modo Examen con Temporizador:** Evaluación cronometrada con bloqueo de herramientas no autorizadas y registro riguroso de cada acción tomada.
 - **Exportación de Informes en PDF y CSV:** Generación instantánea de reportes de auditoría con notas, tiempos y acciones detalladas para corrección docente.
@@ -90,12 +90,12 @@ Desarrollado como una aplicación web autónoma (Single Page Application) basada
 ## 💻 Acceso e Instalación
 
 ### Opción 1: En línea (Recomendada - Sin instalación)
-La raíz de cada despliegue redirige a `/es/` (portada). El simulador está en `/index.html` y en el alias `/simulador`. Las reglas viven en `netlify.toml` y `vercel.json`.
+La raíz del despliegue en Vercel redirige a `/es/` (portada). El simulador está en `/index.html` y en el alias `/simulador`. Las reglas viven en `netlify.toml` y `vercel.json`.
 
 En Vercel, `vercel.json` fija `outputDirectory: "."` porque el sitio se publica tal cual desde la raíz del repo: no existe una carpeta `public` generada. Si el panel del proyecto quedó con `public`, esa configuración la corrige.
 
-- Netlify: **[https://simlabsoftware.netlify.app](https://simlabsoftware.netlify.app/)**
-- Vercel: **[https://simlabsoftware.vercel.app](https://simlabsoftware.vercel.app/)**
+- Vercel (principal): **[https://simlabsoftware.vercel.app](https://simlabsoftware.vercel.app/)**
+- Netlify (alternativo): **[https://simlabsoftware.netlify.app](https://simlabsoftware.netlify.app/)**
 
 ### Opción 2: Abrir localmente en el navegador
 1. Clona el repositorio:

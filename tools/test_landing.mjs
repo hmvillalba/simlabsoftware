@@ -24,7 +24,7 @@ const L = (...p) => path.join(ROOT, 'landing', ...p);
 const LANGS = ['es', 'ar', 'en', 'pt', 'fr'];
 const LANG_TAG = { es: 'es', ar: 'es-AR', en: 'en', pt: 'pt', fr: 'fr' };
 const OG_LOCALE = { es: 'es_ES', ar: 'es_AR', en: 'en_US', pt: 'pt_BR', fr: 'fr_FR' };
-const SITE = (process.env.SITE_URL || 'https://simlabsoftware.netlify.app').replace(/\/+$/, '');
+const SITE = (process.env.SITE_URL || 'https://simlabsoftware.vercel.app').replace(/\/+$/, '');
 
 let ok = 0, fail = 0;
 function check(label, condition, detail = '') {
