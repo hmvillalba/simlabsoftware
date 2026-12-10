@@ -95,6 +95,7 @@
             </a>
             <nav class="ml-auto hidden items-center gap-1 text-xs text-slate-300 lg:flex" aria-label="{{nav.features}}">
                 <a href="#incluye" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">{{nav.features}}</a>
+                <a href="#aprendizaje" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">{{nav.learning}}</a>
                 <a href="#escenarios" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">{{nav.scenarios}}</a>
                 <a href="#docentes" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">{{nav.teachers}}</a>
                 <a href="#empezar" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">{{nav.start}}</a>
@@ -111,35 +112,34 @@
     </header>
 
     <main>
-        <!-- Portada -->
-        <section class="relative overflow-hidden">
-            <div class="bg-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
-            <div class="relative mx-auto max-w-6xl px-4 py-14 sm:py-20">
-                <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-[11px] font-medium text-teal-200">
-                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>{{hero.badge}}
-                </p>
-                <h1 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">{{hero.title}}</h1>
-                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">{{hero.lead}}</p>
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                    <a href="{{_root}}index.html?lang={{_route}}"
-                        class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-300">
-                        <i class="fa-solid fa-play" aria-hidden="true"></i>{{hero.ctaPrimary}}
-                    </a>
-                    <a href="https://github.com/hmvillalba/simlabsoftware" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i>{{hero.ctaSecondary}}
-                    </a>
+        <!-- Portada: presentación del laboratorio -->
+        <section class="hero-lab relative overflow-hidden">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+            <div class="relative hero-layout mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:gap-12">
+                <div class="relative z-10">
+                    <p class="hero-kicker"><span class="hero-kicker-dot"></span>{{hero.badge}}</p>
+                    <p class="hero-product-label">SIMLAB SOFTWARE <span>/</span> RETROOS 3.0</p>
+                    <h1 class="mt-4 max-w-2xl hero-heading text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">{{hero.title}}</h1>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">{{hero.lead}}</p>
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                        <a href="{{_root}}index.html?lang={{_route}}" class="hero-primary"><i class="fa-solid fa-power-off" aria-hidden="true"></i>{{hero.ctaPrimary}}</a>
+                        <a href="#incluye" class="hero-secondary"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>{{hero.ctaExplore}}</a>
+                    </div>
+                    <p class="mt-5 max-w-xl text-xs leading-relaxed text-slate-400"><i class="fa-solid fa-circle-info mr-1 text-teal-300" aria-hidden="true"></i>{{hero.note}}</p>
+                    <div class="hero-proof-row"><span><i class="fa-solid fa-flask" aria-hidden="true"></i>{{hero.proof1}}</span><span><i class="fa-solid fa-wifi" aria-hidden="true"></i>{{hero.proof2}}</span><span><i class="fa-solid fa-code-branch" aria-hidden="true"></i>{{hero.proof3}}</span></div>
                 </div>
-                <p class="mt-4 max-w-xl text-[11px] leading-relaxed text-slate-500">
-                    <i class="fa-solid fa-plug-circle-check mr-1" aria-hidden="true"></i>{{hero.note}}
-                </p>
-                <figure class="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-2xl">
-                    <img src="{{_root}}assets/landing/simulator-desktop.png" width="1440" height="900" loading="eager"
-                        alt="{{shots.altDesktop}}" class="block w-full">
-                </figure>
+                <div class="hero-visual">
+                    <div class="hero-window-bar"><span class="hero-window-lights"><i></i><i></i><i></i></span><span>RETROOS.EXE</span><span class="hero-live"><i></i>{{hero.previewLabel}}</span></div>
+                    <figure class="hero-screen"><img src="{{_root}}assets/landing/simulator-desktop.png" width="1440" height="900" loading="eager" fetchpriority="high" alt="{{shots.altDesktop}}" class="block w-full"></figure>
+                    <div class="hero-visual-caption"><span><i class="fa-solid fa-desktop" aria-hidden="true"></i>{{hero.previewCaption}}</span><span>RETROOS 3.0</span></div>
+                </div>
+            </div>
+            <div class="hero-stats mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-10 sm:grid-cols-4">
+                <div><strong>12</strong><span>{{hero.stat1}}</span></div><div><strong>5</strong><span>{{hero.stat2}}</span></div><div><strong>0</strong><span>{{hero.stat3}}</span></div><div><strong>MIT</strong><span>{{hero.stat4}}</span></div>
             </div>
         </section>
-
 
         <!-- Qué incluye -->
         <section id="incluye" class="border-t border-slate-800/80 bg-slate-950 py-14 sm:py-16">
@@ -191,6 +191,21 @@
             </div>
         </section>
 
+
+        <!-- Recorrido de aprendizaje -->
+        <section id="aprendizaje" class="learning-section border-t border-slate-800/80 py-14 sm:py-16">
+            <div class="mx-auto max-w-6xl px-4">
+                <p class="section-eyebrow">{{learning.eyebrow}}</p>
+                <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">{{learning.title}}</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-400">{{learning.lead}}</p>
+                <div class="mt-8 grid gap-4 md:grid-cols-3">
+                    <article class="learning-card"><span class="learning-number">01</span><div class="learning-icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div><h3>{{learning.step1Title}}</h3><p>{{learning.step1Text}}</p></article>
+                    <article class="learning-card"><span class="learning-number">02</span><div class="learning-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><h3>{{learning.step2Title}}</h3><p>{{learning.step2Text}}</p></article>
+                    <article class="learning-card"><span class="learning-number">03</span><div class="learning-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><h3>{{learning.step3Title}}</h3><p>{{learning.step3Text}}</p></article>
+                </div>
+                <div class="learning-callout"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>{{learning.callout}}</p></div>
+            </div>
+        </section>
 
         <!-- Escenarios de laboratorio -->
         <section id="escenarios" class="border-t border-slate-800/80 bg-slate-950 py-14 sm:py-16">

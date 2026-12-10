@@ -8,13 +8,14 @@ window.LANDING_DICTS.fr = {
 
     meta: {
         title: 'SimLab Software — Simulateur de dépannage de systèmes d\'exploitation',
-        description: 'Simulateur pédagogique, gratuit et sans installation : diagnostiquez un PC avec des pannes de RAM, CPU, disque, température, malware et réseau. 12 scénarios, panneau enseignant et mode examen.',
+        description: 'RetroOS 3.0 est un laboratoire virtuel éducatif gratuit pour pratiquer le diagnostic, la maintenance et l’optimisation des ordinateurs avec 12 scénarios, des outils simulés et des activités pédagogiques.',
         ogImageAlt: 'Bureau du simulateur avec les fenêtres du Gestionnaire des tâches et du Moniteur matériel ouvertes'
     },
 
     nav: {
         langLabel: 'Langue',
         features: 'Contenu',
+        learning: 'Méthode d’apprentissage',
         scenarios: 'Scénarios',
         teachers: 'Pour les enseignants',
         start: 'Commencer',
@@ -25,11 +26,35 @@ window.LANDING_DICTS.fr = {
 
     hero: {
         badge: 'Gratuit · Sans installation · Fonctionne hors ligne',
-        title: 'Apprendre le dépannage en cassant un peu les choses',
-        lead: 'SimLab Software est un simulateur de bureau à l\'allure de Windows 98 : les élèves ouvrent un PC en panne, lisent la RAM, le CPU, le disque et la température, puis réparent avec de vrais outils de maintenance.',
+        title: 'Apprenez à diagnostiquer et optimiser des ordinateurs dans un laboratoire virtuel',
+        lead: 'SimLab Software est un simulateur de bureau à l\'allure de Windows 98 : les élèves ouvrent un PC en panne, lisent la RAM, le CPU, le disque et la température, puis testent des solutions avec des outils simulés inspirés des utilitaires de maintenance.',
         ctaPrimary: 'Ouvrir le simulateur',
         ctaSecondary: 'Voir le code',
-        note: 'Fonctionne dans le navigateur, mais aussi depuis un dossier ou une clé USB, sans serveur ni connexion.'
+        note: 'Fonctionne dans le navigateur ou depuis un dossier ou une clé USB, sans serveur ni connexion. C’est une simulation pédagogique : elle ne diagnostique ni ne modifie l’ordinateur réel.',
+        ctaExplore: 'Découvrir le laboratoire',
+        proof1: 'Simulation pédagogique',
+        proof2: 'Outils de diagnostic',
+        proof3: 'Pratique sans risque',
+        previewLabel: 'APERÇU',
+        previewCaption: 'Vue du laboratoire',
+        stat1: 'Scénarios pratiques',
+        stat2: 'Langues disponibles',
+        stat3: 'Installations',
+        stat4: 'Licence MIT',
+
+    },
+
+    learning: {
+        eyebrow: 'Explorer le laboratoire',
+        title: 'Apprendre, intervenir et vérifier',
+        lead: 'Un exercice technique comporte trois étapes : observer les symptômes, choisir les bons outils et vérifier si l’intervention a résolu le problème.',
+        step1Title: 'Diagnostiquer',
+        step1Text: 'Interprétez les symptômes et consultez les mesures avant de modifier la configuration.',
+        step2Title: 'Intervenir',
+        step2Text: 'Utilisez les outils simulés pour appliquer une réparation et observer ses effets.',
+        step3Title: 'Vérifier',
+        step3Text: 'Mesurez à nouveau, comparez les résultats et expliquez si le système est stable.',
+        callout: 'La simulation permet d’expérimenter des pannes et des décisions sans modifier un ordinateur réel.'
     },
 
     features: {

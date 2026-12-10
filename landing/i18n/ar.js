@@ -7,14 +7,15 @@ window.LANDING_DICTS.ar = {
     _meta: { name: 'Español (Argentina)', dir: 'ltr' },
 
     meta: {
-        title: 'SimLab Software — Simulador de diagnóstico de sistemas operativos',
-        description: 'Simulador educativo, gratuito y sin instalación: diagnosticá una PC con fallas de RAM, CPU, disco, temperatura, malware y red. Trae 12 escenarios, panel docente y modo examen.',
+        title: 'RetroOS 3.0 — Laboratorio virtual de diagnóstico y mantenimiento de PC | SimLab Software',
+        description: 'RetroOS 3.0 es un laboratorio virtual educativo para practicar diagnóstico, mantenimiento y optimización de computadoras con 12 escenarios, herramientas simuladas y actividades para docentes.',
         ogImageAlt: 'Escritorio del simulador con las ventanas de Administrador de Tareas y Monitor de Hardware abiertas'
     },
 
     nav: {
         langLabel: 'Idioma',
         features: 'Qué incluye',
+        learning: 'Cómo se aprende',
         scenarios: 'Escenarios',
         teachers: 'Para docentes',
         start: 'Empezar',
@@ -25,11 +26,35 @@ window.LANDING_DICTS.ar = {
 
     hero: {
         badge: 'Gratis · Sin instalar · Funciona sin internet',
-        title: 'Aprendé a diagnosticar computadoras rompiéndolas un poco',
-        lead: 'SimLab Software es un simulador de escritorio con estética de Windows 98: los estudiantes abren una PC con fallas, miden RAM, CPU, disco y temperatura, y reparan el problema con herramientas reales de mantenimiento.',
+        title: 'Aprendé a diagnosticar y optimizar computadoras en un laboratorio virtual',
+        lead: 'SimLab Software es un simulador de escritorio con estética de Windows 98: los estudiantes abren una PC con fallas, miden RAM, CPU, disco y temperatura, y prueban soluciones con herramientas simuladas inspiradas en utilidades de mantenimiento.',
         ctaPrimary: 'Abrir simulador',
         ctaSecondary: 'Ver el código',
-        note: 'Corre en el navegador y también abriendo el archivo desde una carpeta o un pendrive, sin servidor ni conexión.'
+        note: 'Corre en el navegador y también abriendo el archivo desde una carpeta o un pendrive, sin servidor ni conexión. Es una simulación educativa: no diagnostica ni modifica la computadora real.',
+        ctaExplore: 'Conocer el laboratorio',
+        proof1: 'Simulación educativa',
+        proof2: 'Herramientas de diagnóstico',
+        proof3: 'Práctica sin riesgo',
+        previewLabel: 'VISTA PREVIA',
+        previewCaption: 'Vista del laboratorio',
+        stat1: 'Escenarios prácticos',
+        stat2: 'Idiomas disponibles',
+        stat3: 'Instalaciones',
+        stat4: 'Licencia MIT',
+
+    },
+
+    learning: {
+        eyebrow: 'Recorré el laboratorio',
+        title: 'Aprender, intervenir y comprobar',
+        lead: 'Una práctica técnica tiene tres momentos: observar los síntomas, elegir herramientas adecuadas y verificar si la intervención resolvió el problema.',
+        step1Title: 'Diagnosticar',
+        step1Text: 'Interpretá los síntomas y consultá las métricas antes de cambiar la configuración.',
+        step2Title: 'Intervenir',
+        step2Text: 'Usá las herramientas simuladas para aplicar una reparación y observar sus efectos.',
+        step3Title: 'Verificar',
+        step3Text: 'Volvé a medir, compará los resultados y justificá si el sistema quedó estable.',
+        callout: 'La simulación permite experimentar con fallas y decisiones sin modificar el equipo real.'
     },
 
     features: {
@@ -92,7 +117,7 @@ window.LANDING_DICTS.ar = {
         title: 'Para docentes',
         lead: 'El material para dar clase ya viene adentro del simulador.',
         p1Title: 'Acceso protegido',
-        p1Text: 'El panel docente se abre con una clave que se guarda cifrada con SHA-256, y se puede cambiar en el primer acceso.',
+        p1Text: 'El panel docente usa una clave local con hash SHA-256 y sal. Es una separación básica de uso dentro del navegador, no una autenticación segura para proteger datos sensibles.',
         p2Title: 'Inyector de fallas',
         p2Text: 'Durante la clase podés provocar sobrecalentamiento, swap, un proceso pesado o malware y ver cómo reacciona cada grupo.',
         p3Title: 'Corrección automática',

@@ -169,7 +169,7 @@ window.SIM_DICTS.en = {
     'teacher-auth.contrasena': "Password:",
     'teacher-auth.ingresar': "Sign in",
     'teacher-auth.ingreselaclavededocentepara': "Enter the teacher password to access the control and injection panel:",
-    'teacher-auth.laclaveiniciales1234y': "The initial password is 1234 and must be changed on first login. It is stored encrypted.",
+    'teacher-auth.laclaveiniciales1234y': "The initial password is 1234 and must be changed on first login. It is stored as a local hash; this is not secure authentication.",
     'teacher-auth.x': "X",
     'teacher.alumnos': "Student(s):",
     'teacher.cambiarclavededocente': "Change teacher password",

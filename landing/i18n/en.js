@@ -7,14 +7,15 @@ window.LANDING_DICTS.en = {
     _meta: { name: 'English', dir: 'ltr' },
 
     meta: {
-        title: 'SimLab Software — Operating system troubleshooting simulator',
-        description: 'Free educational simulator, no install needed: troubleshoot a PC with RAM, CPU, disk, heat, malware and network faults. 12 scenarios, teacher panel and exam mode.',
+        title: 'RetroOS 3.0 — Virtual PC troubleshooting and maintenance lab | SimLab Software',
+        description: 'RetroOS 3.0 is a free educational virtual lab for computer troubleshooting, maintenance and optimization, with 12 scenarios, simulated tools and teacher activities.',
         ogImageAlt: 'Simulator desktop with the Task Manager and Hardware Monitor windows open'
     },
 
     nav: {
         langLabel: 'Language',
         features: 'Features',
+        learning: 'Learning path',
         scenarios: 'Scenarios',
         teachers: 'For teachers',
         start: 'Get started',
@@ -25,11 +26,35 @@ window.LANDING_DICTS.en = {
 
     hero: {
         badge: 'Free · No install · Works offline',
-        title: 'Learn PC troubleshooting by breaking things a little',
-        lead: 'SimLab Software is a desktop simulator with a Windows 98 look: students open a faulty PC, read RAM, CPU, disk and temperature, and fix the problem with real maintenance tools.',
+        title: 'Learn to troubleshoot and optimize computers in a virtual lab',
+        lead: 'SimLab Software is a desktop simulator with a Windows 98 look: students open a faulty PC, read RAM, CPU, disk and temperature, and test solutions with simulated tools inspired by common maintenance utilities.',
         ctaPrimary: 'Open simulator',
         ctaSecondary: 'View the code',
-        note: 'Runs in the browser, and also from a folder or a USB stick, with no server and no connection.'
+        note: 'Runs in the browser or from a folder or USB drive, with no server or connection. It is an educational simulation: it does not diagnose or modify the real computer.',
+        ctaExplore: 'Explore the lab',
+        proof1: 'Educational simulation',
+        proof2: 'Diagnostic tools',
+        proof3: 'Risk-free practice',
+        previewLabel: 'LIVE PREVIEW',
+        previewCaption: 'Laboratory view',
+        stat1: 'Practice scenarios',
+        stat2: 'Available languages',
+        stat3: 'Installations',
+        stat4: 'MIT license',
+
+    },
+
+    learning: {
+        eyebrow: 'Explore the lab',
+        title: 'Learn, intervene and verify',
+        lead: 'A technical exercise has three stages: observe the symptoms, choose the right tools, and verify whether the intervention solved the problem.',
+        step1Title: 'Diagnose',
+        step1Text: 'Interpret symptoms and inspect metrics before changing system settings.',
+        step2Title: 'Intervene',
+        step2Text: 'Use simulated tools to apply a repair and observe its effects.',
+        step3Title: 'Verify',
+        step3Text: 'Measure again, compare results and explain whether the system is stable.',
+        callout: 'The simulation lets students experiment with faults and decisions without changing a real computer.'
     },
 
     features: {
@@ -92,7 +117,7 @@ window.LANDING_DICTS.en = {
         title: 'For teachers',
         lead: 'The material to teach with already ships inside the simulator.',
         p1Title: 'Protected access',
-        p1Text: 'The teacher panel opens with a password stored as a SHA-256 hash, and it can be changed on first login.',
+        p1Text: 'The teacher panel uses a local password with a salted SHA-256 hash. It is a basic in-browser usage separation, not secure authentication for sensitive data.',
         p2Title: 'Fault injector',
         p2Text: 'During class you can trigger overheating, swap pressure, a heavy process or malware and watch each group react.',
         p3Title: 'Automatic grading',

@@ -168,7 +168,7 @@ window.SIM_DICTS.pt = {
     'teacher-auth.contrasena': "Senha:",
     'teacher-auth.ingresar': "Entrar",
     'teacher-auth.ingreselaclavededocentepara': "Digite a senha do professor para acessar o painel de controle e injeção:",
-    'teacher-auth.laclaveiniciales1234y': "A senha inicial é 1234 e deve ser alterada no primeiro acesso. Ela é armazenada criptografada.",
+    'teacher-auth.laclaveiniciales1234y': "A senha inicial é 1234 e deve ser alterada no primeiro acesso. Ela é armazenada como hash local; não é uma autenticação segura.",
     'teacher-auth.x': "X",
     'teacher.alumnos': "Aluno(s):",
     'teacher.cambiarclavededocente': "Alterar senha do professor",

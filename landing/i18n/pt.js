@@ -7,14 +7,15 @@ window.LANDING_DICTS.pt = {
     _meta: { name: 'Português', dir: 'ltr' },
 
     meta: {
-        title: 'SimLab Software — Simulador de diagnóstico de sistemas operacionais',
-        description: 'Simulador educativo, gratuito e sem instalação: diagnostique um PC com falhas de RAM, CPU, disco, temperatura, malware e rede. 12 cenários, painel do professor e modo prova.',
+        title: 'RetroOS 3.0 — Laboratório virtual de diagnóstico e manutenção de PCs | SimLab Software',
+        description: 'RetroOS 3.0 é um laboratório virtual educacional gratuito para praticar diagnóstico, manutenção e otimização de computadores com 12 cenários, ferramentas simuladas e atividades para professores.',
         ogImageAlt: 'Área de trabalho do simulador com as janelas do Gerenciador de Tarefas e do Monitor de Hardware abertas'
     },
 
     nav: {
         langLabel: 'Idioma',
         features: 'O que inclui',
+        learning: 'Como aprender',
         scenarios: 'Cenários',
         teachers: 'Para professores',
         start: 'Começar',
@@ -25,11 +26,35 @@ window.LANDING_DICTS.pt = {
 
     hero: {
         badge: 'Grátis · Sem instalação · Funciona sem internet',
-        title: 'Aprenda a diagnosticar computadores quebrando um pouco',
-        lead: 'SimLab Software é um simulador de desktop com visual de Windows 98: os alunos abrem um PC com falhas, medem RAM, CPU, disco e temperatura, e corrigem o problema com ferramentas reais de manutenção.',
+        title: 'Aprenda a diagnosticar e otimizar computadores em um laboratório virtual',
+        lead: 'SimLab Software é um simulador de desktop com visual de Windows 98: os alunos abrem um PC com falhas, medem RAM, CPU, disco e temperatura, e testam soluções com ferramentas simuladas inspiradas em utilitários de manutenção.',
         ctaPrimary: 'Abrir simulador',
         ctaSecondary: 'Ver o código',
-        note: 'Roda no navegador e também abrindo o arquivo de uma pasta ou de um pendrive, sem servidor e sem conexão.'
+        note: 'Roda no navegador ou abrindo o arquivo de uma pasta ou pendrive, sem servidor nem conexão. É uma simulação educativa: não diagnostica nem modifica o computador real.',
+        ctaExplore: 'Conhecer o laboratório',
+        proof1: 'Simulação educacional',
+        proof2: 'Ferramentas de diagnóstico',
+        proof3: 'Prática sem risco',
+        previewLabel: 'VISUALIZAÇÃO',
+        previewCaption: 'Visão do laboratório',
+        stat1: 'Cenários práticos',
+        stat2: 'Idiomas disponíveis',
+        stat3: 'Instalações',
+        stat4: 'Licença MIT',
+
+    },
+
+    learning: {
+        eyebrow: 'Explore o laboratório',
+        title: 'Aprender, intervir e verificar',
+        lead: 'Uma prática técnica tem três etapas: observar os sintomas, escolher as ferramentas adequadas e verificar se a intervenção resolveu o problema.',
+        step1Title: 'Diagnosticar',
+        step1Text: 'Interprete os sintomas e consulte as métricas antes de alterar a configuração.',
+        step2Title: 'Intervir',
+        step2Text: 'Use as ferramentas simuladas para aplicar uma correção e observar seus efeitos.',
+        step3Title: 'Verificar',
+        step3Text: 'Meça novamente, compare os resultados e justifique se o sistema ficou estável.',
+        callout: 'A simulação permite experimentar falhas e decisões sem modificar o computador real.'
     },
 
     features: {
@@ -92,7 +117,7 @@ window.LANDING_DICTS.pt = {
         title: 'Para professores',
         lead: 'O material para dar aula já vem dentro do simulador.',
         p1Title: 'Acesso protegido',
-        p1Text: 'O painel do professor abre com uma senha guardada em hash SHA-256, que pode ser trocada no primeiro acesso.',
+        p1Text: 'O painel do professor usa uma senha local com hash SHA-256 e salt. É uma separação básica de uso no navegador, não uma autenticação segura para proteger dados sensíveis.',
         p2Title: 'Injetor de falhas',
         p2Text: 'Durante a aula você pode provocar superaquecimento, swap, um processo pesado ou malware e ver a reação de cada grupo.',
         p3Title: 'Correção automática',

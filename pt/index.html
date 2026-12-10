@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SimLab Software — Simulador de diagnóstico de sistemas operacionais</title>
-    <meta name="description" content="Simulador educativo, gratuito e sem instalação: diagnostique um PC com falhas de RAM, CPU, disco, temperatura, malware e rede. 12 cenários, painel do professor e modo prova.">
+    <title>RetroOS 3.0 — Laboratório virtual de diagnóstico e manutenção de PCs | SimLab Software</title>
+    <meta name="description" content="RetroOS 3.0 é um laboratório virtual educacional gratuito para praticar diagnóstico, manutenção e otimização de computadores com 12 cenários, ferramentas simuladas e atividades para professores.">
     <meta name="author" content="Hugo Martín Villalba">
     <meta name="theme-color" content="#020617">
     <link rel="canonical" href="https://simlabsoftware.netlify.app/pt/">
@@ -18,8 +18,8 @@
     <!-- Metadatos para compartir en redes -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SimLab Software">
-    <meta property="og:title" content="SimLab Software — Simulador de diagnóstico de sistemas operacionais">
-    <meta property="og:description" content="Simulador educativo, gratuito e sem instalação: diagnostique um PC com falhas de RAM, CPU, disco, temperatura, malware e rede. 12 cenários, painel do professor e modo prova.">
+    <meta property="og:title" content="RetroOS 3.0 — Laboratório virtual de diagnóstico e manutenção de PCs | SimLab Software">
+    <meta property="og:description" content="RetroOS 3.0 é um laboratório virtual educacional gratuito para praticar diagnóstico, manutenção e otimização de computadores com 12 cenários, ferramentas simuladas e atividades para professores.">
     <meta property="og:url" content="https://simlabsoftware.netlify.app/pt/">
     <meta property="og:image" content="https://simlabsoftware.netlify.app/assets/landing/og.png">
     <meta property="og:image:alt" content="Área de trabalho do simulador com as janelas do Gerenciador de Tarefas e do Monitor de Hardware abertas">
@@ -27,8 +27,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="pt_BR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="SimLab Software — Simulador de diagnóstico de sistemas operacionais">
-    <meta name="twitter:description" content="Simulador educativo, gratuito e sem instalação: diagnostique um PC com falhas de RAM, CPU, disco, temperatura, malware e rede. 12 cenários, painel do professor e modo prova.">
+    <meta name="twitter:title" content="RetroOS 3.0 — Laboratório virtual de diagnóstico e manutenção de PCs | SimLab Software">
+    <meta name="twitter:description" content="RetroOS 3.0 é um laboratório virtual educacional gratuito para praticar diagnóstico, manutenção e otimização de computadores com 12 cenários, ferramentas simuladas e atividades para professores.">
     <meta name="twitter:image" content="https://simlabsoftware.netlify.app/assets/landing/og.png">
     <!-- Datos estructurados: describe la app para los buscadores. -->
     <script type="application/ld+json">
@@ -37,7 +37,7 @@
     "@type": "EducationalApplication",
     "name": "SimLab Software",
     "alternateName": "RetroOS 3.0",
-    "description": "Simulador educativo, gratuito e sem instalação: diagnostique um PC com falhas de RAM, CPU, disco, temperatura, malware e rede. 12 cenários, painel do professor e modo prova.",
+    "description": "RetroOS 3.0 é um laboratório virtual educacional gratuito para praticar diagnóstico, manutenção e otimização de computadores com 12 cenários, ferramentas simuladas e atividades para professores.",
     "url": "https://simlabsoftware.netlify.app/pt/",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web browser",
@@ -135,6 +135,7 @@
             </a>
             <nav class="ml-auto hidden items-center gap-1 text-xs text-slate-300 lg:flex" aria-label="O que inclui">
                 <a href="#incluye" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">O que inclui</a>
+                <a href="#aprendizaje" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">Como aprender</a>
                 <a href="#escenarios" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">Cenários</a>
                 <a href="#docentes" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">Para professores</a>
                 <a href="#empezar" class="rounded-lg px-3 py-2 hover:bg-slate-800 hover:text-white">Começar</a>
@@ -157,35 +158,34 @@
     </header>
 
     <main>
-        <!-- Portada -->
-        <section class="relative overflow-hidden">
-            <div class="bg-grid absolute inset-0 opacity-40" aria-hidden="true"></div>
-            <div class="relative mx-auto max-w-6xl px-4 py-14 sm:py-20">
-                <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-[11px] font-medium text-teal-200">
-                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>Grátis · Sem instalação · Funciona sem internet
-                </p>
-                <h1 class="max-w-3xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Aprenda a diagnosticar computadores quebrando um pouco</h1>
-                <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">SimLab Software é um simulador de desktop com visual de Windows 98: os alunos abrem um PC com falhas, medem RAM, CPU, disco e temperatura, e corrigem o problema com ferramentas reais de manutenção.</p>
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                    <a href="../index.html?lang=pt"
-                        class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-300">
-                        <i class="fa-solid fa-play" aria-hidden="true"></i>Abrir simulador
-                    </a>
-                    <a href="https://github.com/hmvillalba/simlabsoftware" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i>Ver o código
-                    </a>
+        <!-- Portada: presentación del laboratorio -->
+        <section class="hero-lab relative overflow-hidden">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+            <div class="relative hero-layout mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:py-20 lg:gap-12">
+                <div class="relative z-10">
+                    <p class="hero-kicker"><span class="hero-kicker-dot"></span>Grátis · Sem instalação · Funciona sem internet</p>
+                    <p class="hero-product-label">SIMLAB SOFTWARE <span>/</span> RETROOS 3.0</p>
+                    <h1 class="mt-4 max-w-2xl hero-heading text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Aprenda a diagnosticar e otimizar computadores em um laboratório virtual</h1>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">SimLab Software é um simulador de desktop com visual de Windows 98: os alunos abrem um PC com falhas, medem RAM, CPU, disco e temperatura, e testam soluções com ferramentas simuladas inspiradas em utilitários de manutenção.</p>
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                        <a href="../index.html?lang=pt" class="hero-primary"><i class="fa-solid fa-power-off" aria-hidden="true"></i>Abrir simulador</a>
+                        <a href="#incluye" class="hero-secondary"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i>Conhecer o laboratório</a>
+                    </div>
+                    <p class="mt-5 max-w-xl text-xs leading-relaxed text-slate-400"><i class="fa-solid fa-circle-info mr-1 text-teal-300" aria-hidden="true"></i>Roda no navegador ou abrindo o arquivo de uma pasta ou pendrive, sem servidor nem conexão. É uma simulação educativa: não diagnostica nem modifica o computador real.</p>
+                    <div class="hero-proof-row"><span><i class="fa-solid fa-flask" aria-hidden="true"></i>Simulação educacional</span><span><i class="fa-solid fa-wifi" aria-hidden="true"></i>Ferramentas de diagnóstico</span><span><i class="fa-solid fa-code-branch" aria-hidden="true"></i>Prática sem risco</span></div>
                 </div>
-                <p class="mt-4 max-w-xl text-[11px] leading-relaxed text-slate-500">
-                    <i class="fa-solid fa-plug-circle-check mr-1" aria-hidden="true"></i>Roda no navegador e também abrindo o arquivo de uma pasta ou de um pendrive, sem servidor e sem conexão.
-                </p>
-                <figure class="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-2xl">
-                    <img src="../assets/landing/simulator-desktop.png" width="1440" height="900" loading="eager"
-                        alt="Área de trabalho do simulador com as janelas de processos, paginação e monitor de hardware" class="block w-full">
-                </figure>
+                <div class="hero-visual">
+                    <div class="hero-window-bar"><span class="hero-window-lights"><i></i><i></i><i></i></span><span>RETROOS.EXE</span><span class="hero-live"><i></i>VISUALIZAÇÃO</span></div>
+                    <figure class="hero-screen"><img src="../assets/landing/simulator-desktop.png" width="1440" height="900" loading="eager" fetchpriority="high" alt="Área de trabalho do simulador com as janelas de processos, paginação e monitor de hardware" class="block w-full"></figure>
+                    <div class="hero-visual-caption"><span><i class="fa-solid fa-desktop" aria-hidden="true"></i>Visão do laboratório</span><span>RETROOS 3.0</span></div>
+                </div>
+            </div>
+            <div class="hero-stats mx-auto grid max-w-6xl grid-cols-2 gap-3 px-4 pb-10 sm:grid-cols-4">
+                <div><strong>12</strong><span>Cenários práticos</span></div><div><strong>5</strong><span>Idiomas disponíveis</span></div><div><strong>0</strong><span>Instalações</span></div><div><strong>MIT</strong><span>Licença MIT</span></div>
             </div>
         </section>
-
 
         <!-- Qué incluye -->
         <section id="incluye" class="border-t border-slate-800/80 bg-slate-950 py-14 sm:py-16">
@@ -237,6 +237,21 @@
             </div>
         </section>
 
+
+        <!-- Recorrido de aprendizaje -->
+        <section id="aprendizaje" class="learning-section border-t border-slate-800/80 py-14 sm:py-16">
+            <div class="mx-auto max-w-6xl px-4">
+                <p class="section-eyebrow">Explore o laboratório</p>
+                <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Aprender, intervir e verificar</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Uma prática técnica tem três etapas: observar os sintomas, escolher as ferramentas adequadas e verificar se a intervenção resolveu o problema.</p>
+                <div class="mt-8 grid gap-4 md:grid-cols-3">
+                    <article class="learning-card"><span class="learning-number">01</span><div class="learning-icon"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div><h3>Diagnosticar</h3><p>Interprete os sintomas e consulte as métricas antes de alterar a configuração.</p></article>
+                    <article class="learning-card"><span class="learning-number">02</span><div class="learning-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><h3>Intervir</h3><p>Use as ferramentas simuladas para aplicar uma correção e observar seus efeitos.</p></article>
+                    <article class="learning-card"><span class="learning-number">03</span><div class="learning-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div><h3>Verificar</h3><p>Meça novamente, compare os resultados e justifique se o sistema ficou estável.</p></article>
+                </div>
+                <div class="learning-callout"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><p>A simulação permite experimentar falhas e decisões sem modificar o computador real.</p></div>
+            </div>
+        </section>
 
         <!-- Escenarios de laboratorio -->
         <section id="escenarios" class="border-t border-slate-800/80 bg-slate-950 py-14 sm:py-16">
@@ -325,7 +340,7 @@
                     <div class="rounded-2xl border border-teal-500/25 bg-teal-500/5 p-5">
                         <i class="fa-solid fa-key text-lg text-teal-300" aria-hidden="true"></i>
                         <h3 class="mt-3 text-sm font-semibold text-slate-100">Acesso protegido</h3>
-                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">O painel do professor abre com uma senha guardada em hash SHA-256, que pode ser trocada no primeiro acesso.</p>
+                        <p class="mt-1.5 text-xs leading-relaxed text-slate-400">O painel do professor usa uma senha local com hash SHA-256 e salt. É uma separação básica de uso no navegador, não uma autenticação segura para proteger dados sensíveis.</p>
                     </div>
                     <div class="rounded-2xl border border-rose-500/25 bg-rose-500/5 p-5">
                         <i class="fa-solid fa-biohazard text-lg text-rose-400" aria-hidden="true"></i>
@@ -389,7 +404,7 @@
                         class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-300">
                         <i class="fa-solid fa-play" aria-hidden="true"></i>Abrir simulador
                     </a>
-                    <span class="text-[11px] text-slate-500">Roda no navegador e também abrindo o arquivo de uma pasta ou de um pendrive, sem servidor e sem conexão.</span>
+                    <span class="text-[11px] text-slate-500">Roda no navegador ou abrindo o arquivo de uma pasta ou pendrive, sem servidor nem conexão. É uma simulação educativa: não diagnostica nem modifica o computador real.</span>
                 </div>
                 <div class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
                     <h3 class="text-sm font-semibold text-slate-100"><i class="fa-solid fa-terminal mr-1.5 text-slate-500" aria-hidden="true"></i>Console para praticar</h3>

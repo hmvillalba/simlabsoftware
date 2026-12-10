@@ -168,7 +168,7 @@ window.SIM_DICTS.fr = {
     'teacher-auth.contrasena': "Mot de passe :",
     'teacher-auth.ingresar': "Se connecter",
     'teacher-auth.ingreselaclavededocentepara': "Saisissez le mot de passe enseignant pour accéder au panneau de contrôle et d'injection :",
-    'teacher-auth.laclaveiniciales1234y': "Le mot de passe initial est 1234 et doit être changé à la première connexion. Il est stocké chiffré.",
+    'teacher-auth.laclaveiniciales1234y': "Le mot de passe initial est 1234 et doit être changé à la première connexion. Il est stocké sous forme de hachage local ; ce n’est pas une authentification sécurisée.",
     'teacher-auth.x': "X",
     'teacher.alumnos': "Élève(s) :",
     'teacher.cambiarclavededocente': "Changer le mot de passe enseignant",

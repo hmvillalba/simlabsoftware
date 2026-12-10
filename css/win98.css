@@ -95,8 +95,106 @@ body {
     background: linear-gradient(135deg, transparent 0 45%, #808080 45% 55%, transparent 55% 68%, #808080 68% 78%, transparent 78%);
 }
 @media (max-width: 640px) {
-    #mission-panel { width: min(20rem, calc(100vw - 24px)); max-height: 35vh; overflow-y: auto; }
+    /* Escritorio: dos columnas legibles, con desplazamiento propio. */
+    #desktop {
+        position: absolute;
+        inset: 0;
+        display: grid !important;
+        grid-auto-flow: row !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: none !important;
+        grid-auto-rows: 5.25rem;
+        align-content: start;
+        justify-items: center;
+        gap: .35rem;
+        padding: 66px 8px 52px !important;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .desktop-icon {
+        width: min(100%, 112px) !important;
+        min-height: 76px;
+        touch-action: manipulation;
+    }
+
+    /* En móvil el panel empieza plegado: no tapa ventanas ni el escritorio. */
+    #mission-panel {
+        position: fixed !important;
+        top: 6px !important;
+        left: 6px !important;
+        right: 6px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: 42dvh;
+        overflow: hidden;
+        box-sizing: border-box;
+        z-index: 35;
+        padding: 6px 8px !important;
+    }
+
+    #mission-panel > :not(:first-child) { display: none; }
+    #mission-panel.mission-expanded { overflow-y: auto; }
+    #mission-panel.mission-expanded > :not(:first-child) { display: block; }
+    #mission-panel .flex.justify-between { gap: 8px; }
+    #mission-panel button { min-height: 28px; touch-action: manipulation; }
+    #btn-mission-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; }
+    #btn-audio-toggle { min-height: 28px; }
+
+    /* Las aplicaciones ocupan el área útil del teléfono; el contenido desplaza. */
+    .win98-box[id^="win-"]:not(#win-teacher):not(#win-help) {
+        position: fixed !important;
+        top: 4px !important;
+        left: 4px !important;
+        right: 4px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: calc(100dvh - 48px) !important;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    #win-help, #win-teacher {
+        position: fixed !important;
+        top: 4px !important;
+        left: 4px !important;
+        right: 4px !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: calc(100dvh - 48px) !important;
+        overflow: hidden;
+    }
+
+    #win-help #help-body, #win-teacher .teacher-content {
+        max-height: calc(100dvh - 150px);
+        overflow-y: auto;
+    }
+
+    /* Evita que tablas anchas rompan el ancho de las ventanas. */
+    .win98-box[id^="win-"] table {
+        max-width: 100%;
+    }
+    .win98-box[id^="win-"] .overflow-x-auto {
+        max-width: 100%;
+    }
+
+    #taskbar-app-tabs {
+        min-width: 0;
+        max-width: 42vw;
+    }
+    #taskbar-app-tabs button {
+        max-width: 105px;
+        min-height: 30px;
+    }
+    #start-btn { min-height: 32px; }
+    #start-menu { max-height: calc(100dvh - 52px); overflow-y: auto; }
+    #clock { display: none; }
 }
+
+@media (min-width: 641px) {
+    #btn-mission-toggle { display: none; }
+}
+
 
 ::-webkit-scrollbar { width: 14px; height: 14px; background: #c0c0c0; }
 ::-webkit-scrollbar-thumb {

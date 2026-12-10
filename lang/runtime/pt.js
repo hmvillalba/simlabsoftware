@@ -218,7 +218,7 @@ window.SIM_RUNTIME = window.SIM_RUNTIME || {};
     `,
             docente: `
         <h2 class="font-bold text-blue-900 text-sm border-b pb-1">Guia para professores</h2>
-        <p><b>Acesso:</b> ícone Painel do Professor ou menu Iniciar. Senha inicial <code>1234</code> (deve ser alterada no primeiro acesso). Ela é armazenada criptografada (SHA-256 com salt) no navegador. Para uma senha que o aluno não possa apagar, defina <code>FIXED_TEACHER_HASH</code> no arquivo.</p>
+        <p><b>Acesso:</b> ícone Painel do Professor ou menu Iniciar. Senha inicial <code>1234</code> (deve ser alterada no primeiro acesso). Ela é armazenada como hash SHA-256 com salt neste navegador; é um controle local básico, não uma autenticação segura. Para uma senha que o aluno não possa apagar, defina <code>FIXED_TEACHER_HASH</code> no arquivo.</p>
         <p class="font-bold text-emerald-800">Painel do professor — funções</p>
         <ul class="list-disc list-inside space-y-0.5">
             <li><b>Alterar senha</b> de acesso.</li>

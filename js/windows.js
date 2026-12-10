@@ -69,6 +69,21 @@ function toggleStartMenu(forceState) {
     }
 }
 
+
+function toggleMissionPanel(forceState) {
+    const panel = document.getElementById('mission-panel');
+    const button = document.getElementById('btn-mission-toggle');
+    if (!panel || !button) return;
+    const expanded = typeof forceState === 'boolean'
+        ? forceState
+        : !panel.classList.contains('mission-expanded');
+    panel.classList.toggle('mission-expanded', expanded);
+    button.setAttribute('aria-expanded', String(expanded));
+    button.innerHTML = expanded
+        ? '<i class="fa-solid fa-chevron-up" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+}
+
 function openAboutModal() {
     const modal = document.getElementById('modal-about');
     if (modal) {
@@ -124,6 +139,9 @@ document.addEventListener('pointerdown', (e) => {
     const win = e.target.closest ? e.target.closest('.win98-box[id^="win-"]') : null;
     if (!win || win.classList.contains('hidden')) return;
     bringToFront(win);
+    // En pantallas pequeñas las ventanas se maximizan para facilitar la lectura.
+    // Se desactiva el arrastre/redimensionamiento para evitar que queden fuera del viewport.
+    if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) return;
     if (e.target.closest('.win-resize-grip')) {
         currentResize = { win, sx: e.clientX, sy: e.clientY, w: win.offsetWidth, h: win.offsetHeight };
         e.preventDefault();

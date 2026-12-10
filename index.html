@@ -120,9 +120,14 @@
         <span class="font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
             <i class="fa-solid fa-shield-halved text-blue-900"></i> Panel de Misión
         </span>
-        <button onclick="toggleAudio()" id="btn-audio-toggle" class="win98-btn px-1.5 text-[10px] flex items-center gap-1">
-            <i class="fa-solid fa-volume-high text-blue-900"></i> FX Sound
-        </button>
+        <div class="flex items-center gap-1">
+            <button onclick="toggleMissionPanel()" id="btn-mission-toggle" class="win98-btn px-1.5 text-[10px]" aria-label="Mostrar u ocultar detalles de misión" aria-expanded="false" title="Mostrar u ocultar detalles de misión">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <button onclick="toggleAudio()" id="btn-audio-toggle" class="win98-btn px-1.5 text-[10px] flex items-center gap-1">
+                <i class="fa-solid fa-volume-high text-blue-900"></i> FX Sound
+            </button>
+        </div>
     </div>
 
     <div class="bg-blue-900 text-white px-2 py-1 text-[11px] font-bold flex justify-between items-center mb-2 rounded-sm">
@@ -228,7 +233,7 @@
             <input type="password" id="teacher-pass-input" placeholder="Clave de docente" class="w-full win98-box-inset p-1.5 font-mono text-sm" onkeydown="if(event.key==='Enter') checkTeacherPassword()" autocomplete="off" data-i18n-placeholder="teacher-auth.clavededocente">
         </div>
         <p id="auth-error-msg" class="text-red-600 text-[10px] hidden font-bold" data-i18n="auth-error-msg.claveincorrectaIntentedenuevo">Clave incorrecta. Intente de nuevo.</p>
-        <p class="text-[10px] text-gray-600" data-i18n="teacher-auth.laclaveiniciales1234y">La clave inicial es 1234 y se debe cambiar en el primer acceso. Se guarda cifrada.</p>
+        <p class="text-[10px] text-gray-600" data-i18n="teacher-auth.laclaveiniciales1234y">La clave inicial es 1234 y se debe cambiar en el primer acceso. Se guarda como hash local; no es una autenticación segura.</p>
         <div class="flex justify-end gap-2 pt-2 border-t border-gray-300">
             <button onclick="closeTeacherAuthModal()" class="win98-btn px-3 py-1" data-i18n="teacher-auth.cancelar">Cancelar</button>
             <button onclick="checkTeacherPassword()" class="win98-btn px-4 py-1 font-bold text-blue-900" data-i18n="teacher-auth.ingresar">Ingresar</button>

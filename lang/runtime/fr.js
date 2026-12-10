@@ -218,7 +218,7 @@ window.SIM_RUNTIME = window.SIM_RUNTIME || {};
     `,
             docente: `
         <h2 class="font-bold text-blue-900 text-sm border-b pb-1">Guide pour les enseignants</h2>
-        <p><b>Accès :</b> icône Panneau enseignant ou menu Démarrer. Mot de passe initial <code>1234</code> (à changer à la première connexion). Il est stocké chiffré (SHA-256 avec sel) dans le navigateur. Pour un mot de passe que l’élève ne peut pas effacer, définissez <code>FIXED_TEACHER_HASH</code> dans le fichier.</p>
+        <p><b>Accès :</b> icône Panneau enseignant ou menu Démarrer. Mot de passe initial <code>1234</code> (à changer à la première connexion). Il est stocké sous forme de hachage SHA-256 avec sel dans ce navigateur ; il s’agit d’un contrôle local élémentaire, pas d’une authentification sécurisée. Pour un mot de passe que l’élève ne peut pas effacer, définissez <code>FIXED_TEACHER_HASH</code> dans le fichier.</p>
         <p class="font-bold text-emerald-800">Panneau enseignant — fonctions</p>
         <ul class="list-disc list-inside space-y-0.5">
             <li><b>Changer</b> le <b>mot de passe</b> d’accès.</li>

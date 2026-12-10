@@ -264,7 +264,9 @@ function evaluateExamCriteria(start, end) {
     const DIAG_WINDOWS = ['win-taskmgr', 'win-vmem', 'win-hwmon', 'win-sysprops'];
     const isDiagAction = (a) =>
         (a.type === 'open_window' && DIAG_WINDOWS.includes(a.id)) ||
-        (a.type === 'cmd_exec' && /^(tasklist|systeminfo)\b/.test(a.cmd || ''));
+        // Incluir diagnósticos de red y memoria: también cuentan como diagnóstico
+        // antes de reparar, no solo tasklist/systeminfo.
+        (a.type === 'cmd_exec' && /^(tasklist|systeminfo|ipconfig|ping|nslookup|netstat|network|vmem)\b/.test((a.cmd || '').trim()));
     const FIX_TYPES = ['kill_process', 'kill_heavy', 'defrag_done', 'clean_junk', 'ram_upgrade', 'disk_upgrade', 'cooling', 'network_fix', 'msconfig_toggle'];
     const isFixAction = (a) => FIX_TYPES.includes(a.type);
 
@@ -327,13 +329,16 @@ function evaluateExamCriteria(start, end) {
         }
     }
 
-    // 4. Page Faults controlados
-    maxPoints += 6;
-    if (end.pf <= start.pf + 5 || !end.swapping) {
-        points += 6;
-        criteria.push({ name: rt('exam.crit.pf', 'Page Faults controlados'), ok: true, detail: rtf('exam.crit.pfOk', { start: start.pf, end: end.pf }, `PF ${start.pf} → ${end.pf}`) });
-    } else {
-        criteria.push({ name: rt('exam.crit.pf', 'Page Faults controlados'), ok: false, detail: rtf('exam.crit.pfBad', { end: end.pf }, 'PF siguen subiendo') });
+    // 4. Page Faults: solo se evalúan cuando el escenario comenzó con
+    // presión de memoria. En los demás escenarios no deben sumar puntos gratis.
+    if (start.swapping || start.ramUsed > start.ram * 0.85) {
+        maxPoints += 6;
+        if (end.pf <= start.pf + 5 || !end.swapping) {
+            points += 6;
+            criteria.push({ name: rt('exam.crit.pf', 'Page Faults controlados'), ok: true, detail: rtf('exam.crit.pfOk', { start: start.pf, end: end.pf }, `PF ${start.pf} → ${end.pf}`) });
+        } else {
+            criteria.push({ name: rt('exam.crit.pf', 'Page Faults controlados'), ok: false, detail: rtf('exam.crit.pfBad', { end: end.pf }, 'PF siguen subiendo') });
+        }
     }
 
     // 5. Fragmentación / disco
@@ -347,14 +352,17 @@ function evaluateExamCriteria(start, end) {
             criteria.push({ name: rt('exam.crit.frag', 'Fragmentación de HDD corregida'), ok: false, detail: fragDetail });
         }
     }
+    // La migración HDD→SSD se informa como mejora opcional, pero no resta
+    // puntos si el objetivo del escenario puede resolverse optimizando el HDD.
     if (start.diskType === 'HDD' && start.frag > 30) {
-        maxPoints += 5;
-        if (end.diskType === 'SSD') {
-            points += 5;
-            criteria.push({ name: rt('exam.crit.ssd', 'Migración a SSD (opcional)'), ok: true, detail: rt('exam.crit.ssdOk', 'HDD → SSD') });
-        } else {
-            criteria.push({ name: rt('exam.crit.ssd', 'Migración a SSD (opcional)'), ok: false, detail: rt('exam.crit.ssdNo', 'Sigue en HDD') });
-        }
+        criteria.push({
+            name: rt('exam.crit.ssd', 'Migración a SSD (opcional)'),
+            ok: end.diskType === 'SSD',
+            optional: true,
+            detail: end.diskType === 'SSD'
+                ? rt('exam.crit.ssdOk', 'HDD → SSD')
+                : rt('exam.crit.ssdNo', 'Sigue en HDD; no afecta la puntuación')
+        });
     }
 
     // 6. Temperatura / refrigeración
@@ -395,9 +403,12 @@ function evaluateExamCriteria(start, end) {
         maxPoints += 10;
         const bootImproved = end.boot < start.boot - 15;
         const appsClean = !end.heavyStartup && !end.conflict;
-        if (appsClean && bootImproved) {
+        // En un escenario de conflicto de software, desactivar el proceso
+        // conflictivo resuelve el objetivo aunque el tiempo de arranque no cambie.
+        const conflictResolved = start.conflict && !end.conflict;
+        if ((appsClean && bootImproved) || conflictResolved) {
             points += 10;
-            criteria.push({ name: rt('exam.crit.boot', 'Inicio optimizado'), ok: true, detail: rtf('exam.crit.bootDetail', { start: start.boot, end: end.boot }, `Boot ${start.boot}s → ${end.boot}s`) });
+            criteria.push({ name: rt('exam.crit.boot', 'Inicio optimizado / conflicto resuelto'), ok: true, detail: conflictResolved ? rt('exam.crit.boot', 'Aplicación conflictiva deshabilitada') : rtf('exam.crit.bootDetail', { start: start.boot, end: end.boot }, `Boot ${start.boot}s → ${end.boot}s`) });
         } else if (appsClean || bootImproved) {
             points += 5;
             criteria.push({ name: rt('exam.crit.bootPartial', 'Inicio parcialmente optimizado'), ok: true, detail: rtf('exam.crit.bootDetail', { start: start.boot, end: end.boot }, `Boot ${end.boot}s`) });
@@ -463,11 +474,11 @@ function evaluateExamCriteria(start, end) {
 
     // 13. Verificación posterior
     maxPoints += 6;
-    const usedSnapshot = acts.some(a => a.type === 'snapshot');
+    const usedSnapshot = firstFixIdx >= 0 && acts.some((a, i) => i > firstFixIdx && a.type === 'snapshot');
     const recheckedAfter = firstFixIdx >= 0 && acts.some((a, i) => i > firstFixIdx && isDiagAction(a));
     if (usedSnapshot || recheckedAfter) {
         points += 6;
-        criteria.push({ name: rt('exam.crit.verify', 'Verificación posterior a la reparación'), ok: true, detail: usedSnapshot ? rt('exam.crit.verifySnapshots', 'Usó snapshots') : rt('exam.crit.verifyMetrics', 'Revisó métricas después') });
+        criteria.push({ name: rt('exam.crit.verify', 'Verificación posterior a la reparación'), ok: true, detail: usedSnapshot ? rt('exam.crit.verifySnapshots', 'Capturó un snapshot después de reparar') : rt('exam.crit.verifyMetrics', 'Revisó métricas después') });
     } else {
         criteria.push({ name: rt('exam.crit.verify', 'Verificación posterior a la reparación'), ok: false, detail: rt('exam.crit.verifyBad', 'No verificó el resultado') });
     }
@@ -613,7 +624,8 @@ function endExamMode() {
     }
     html += `<table class="w-full text-[10px]"><thead><tr class="bg-gray-100"><th class="p-0.5 text-left">${rt('ui.resultsCriteria', 'Criterio')}</th><th class="p-0.5">${rt('ui.resultsState', 'Estado')}</th><th class="p-0.5 text-left">${rt('ui.resultsDetail', 'Detalle')}</th></tr></thead><tbody>`;
     evaluation.criteria.forEach(c => {
-        html += `<tr class="border-b"><td class="p-0.5">${c.name}</td><td class="p-0.5 text-center">${c.ok ? '✓' : '✗'}</td><td class="p-0.5">${c.detail}</td></tr>`;
+        const mark = c.optional ? '—' : (c.ok ? '✓' : '✗');
+        html += `<tr class="border-b"><td class="p-0.5">${c.name}${c.optional ? ' (opcional)' : ''}</td><td class="p-0.5 text-center">${mark}</td><td class="p-0.5">${c.detail}</td></tr>`;
     });
     html += `</tbody></table>`;
     html += `<p class="mt-1 text-[10px] text-gray-600">${rtf('exam.report.actions', { n: osState.examActions.length }, 'Acciones')} · ${rt('exam.report.duration', 'Duración:')} ${Math.floor(durationSec/60)}m ${durationSec%60}s</p>`;
@@ -666,7 +678,8 @@ function exportExamReport() {
     text += (r.observations ? r.observations : rt('exam.report.noObservations', '(sin observaciones)')) + '\n';
     text += `\n${rt('exam.report.txtCriteria', '--- Criterios ---')}\n`;
     r.criteria.forEach(c => {
-        text += `${c.ok ? '[OK]' : '[X]'} ${c.name}: ${c.detail}\n`;
+        const mark = c.optional ? '[OPCIONAL]' : (c.ok ? '[OK]' : '[X]');
+        text += `${mark} ${c.name}: ${c.detail}\n`;
     });
     text += `\n${rtf('exam.report.txtActions', { n: r.actionsCount }, 'Acciones registradas')}\n`;
     r.actions.forEach(a => { text += `[${a.time}] ${a.msg}\n`; });
@@ -712,7 +725,8 @@ function exportExamCSV() {
     csv += `Observaciones,"${(r.observations || '').replace(/"/g, '""')}"\n\n`;
     csv += 'Criterio,Cumplido,Detalle\n';
     r.criteria.forEach(c => {
-        csv += `"${c.name}",${c.ok ? rt('ui.statusYes', 'SI') : rt('ui.statusNo', 'NO')},"${c.detail.replace(/"/g, '""')}"\n`;
+        const status = c.optional ? 'OPCIONAL' : (c.ok ? rt('ui.statusYes', 'SI') : rt('ui.statusNo', 'NO'));
+        csv += `"${c.name}",${status},"${c.detail.replace(/"/g, '""')}"\n`;
     });
     csv += `\nMetrica,Inicial,Final\n`;
     csv += `Salud,${r.startHealth}%,${r.endHealth}%\n`;
@@ -826,7 +840,7 @@ function exportExamPDF() {
     addLine(rt('exam.report.criteria', 'Criterios de evaluación'), { size: 11, style: 'bold' });
     addGap(1);
     (r.criteria || []).forEach(c => {
-        const mark = c.ok ? '[OK]' : '[X]';
+        const mark = c.optional ? '[OPCIONAL]' : (c.ok ? '[OK]' : '[X]');
         addLine(`${mark} ${c.name}: ${c.detail}`, { size: 9, lh: 5 });
     });
     addGap(3);

@@ -496,6 +496,6 @@ function changeTeacherPassword() {
     document.getElementById('teacher-pass-current').value = '';
     document.getElementById('teacher-pass-new').value = '';
     document.getElementById('teacher-pass-confirm').value = '';
-    showMsg('Clave actualizada correctamente (guardada cifrada). Se usará en el próximo acceso.', true);
+    showMsg('Clave actualizada correctamente. Se guardó un hash local y se usará en el próximo acceso.', true);
 }
 

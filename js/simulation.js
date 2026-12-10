@@ -59,7 +59,7 @@ function loadScenario(num) {
     osState.budgetTotal = config.budget || 0;
     osState.budgetSpent = 0;
     updateBudgetDisplay();
-    osState.injectedSwapMB = 0;
+    osState.injectedSwapMB = config.injectedSwapMB || 0;
     osState.browserExtraRAM = 0;
     osState.extraHeavyApps = [];
     osState.pageFaults = 0;

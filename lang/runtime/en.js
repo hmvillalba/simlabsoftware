@@ -219,7 +219,7 @@ window.SIM_RUNTIME = window.SIM_RUNTIME || {};
     `,
             docente: `
         <h2 class="font-bold text-blue-900 text-sm border-b pb-1">Teacher Guide</h2>
-        <p><b>Access:</b> Teacher Panel icon or Start menu. Initial password <code>1234</code> (it must be changed on first access). It is stored encrypted (SHA-256 with salt) in the browser. For a password students cannot erase, define <code>FIXED_TEACHER_HASH</code> in the file.</p>
+        <p><b>Access:</b> Teacher Panel icon or Start menu. Initial password <code>1234</code> (it must be changed on first access). It is stored as a salted SHA-256 hash in this browser; this is a basic local control, not secure authentication. For a password students cannot erase, define <code>FIXED_TEACHER_HASH</code> in the file.</p>
         <p class="font-bold text-emerald-800">Teacher panel — features</p>
         <ul class="list-disc list-inside space-y-0.5">
             <li><b>Change</b> the access <b>password</b>.</li>

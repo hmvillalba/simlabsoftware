@@ -221,7 +221,7 @@ window.SIM_RUNTIME.es = {
     `,
         docente: `
         <h2 class="font-bold text-blue-900 text-sm border-b pb-1">Guía para docentes</h2>
-        <p><b>Acceso:</b> icono Panel Docente o menú Inicio. Clave inicial <code>1234</code> (hay que cambiarla en el primer acceso). Se guarda cifrada (SHA-256 con sal) en el navegador. Para una clave que el alumno no pueda borrar, definí <code>FIXED_TEACHER_HASH</code> en el archivo.</p>
+        <p><b>Acceso:</b> icono Panel Docente o menú Inicio. Clave inicial <code>1234</code> (hay que cambiarla en el primer acceso). Se guarda como hash SHA-256 con sal en este navegador; es un control local básico, no una autenticación segura. Para una clave que el alumno no pueda borrar, definí <code>FIXED_TEACHER_HASH</code> en el archivo.</p>
         <p class="font-bold text-emerald-800">Panel docente — funciones</p>
         <ul class="list-disc list-inside space-y-0.5">
             <li><b>Cambiar clave</b> de acceso.</li>

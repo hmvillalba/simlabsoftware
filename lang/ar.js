@@ -168,7 +168,7 @@ window.SIM_DICTS.ar = {
     'teacher-auth.contrasena': "Contraseña:",
     'teacher-auth.ingresar': "Ingresar",
     'teacher-auth.ingreselaclavededocentepara': "Ingresá la clave de docente para acceder al panel de control e inyección:",
-    'teacher-auth.laclaveiniciales1234y': "La clave inicial es 1234 y tenés que cambiarla en el primer acceso. Se guarda cifrada.",
+    'teacher-auth.laclaveiniciales1234y': "La clave inicial es 1234 y tenés que cambiarla en el primer acceso. Se guarda como hash local; no es una autenticación segura.",
     'teacher-auth.x': "X",
     'teacher.alumnos': "Alumno(s):",
     'teacher.cambiarclavededocente': "Cambiar clave de docente",
